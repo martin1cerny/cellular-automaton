@@ -176,7 +176,13 @@ Data: window.EMOJI_PICKER_DATA (scripts/data/emoji-data.js)
 		if(ev.key=="Escape") EmojiPicker.close();
 	});
 	window.addEventListener("resize", function(){ EmojiPicker.close(); });
-	// Capture-phase scroll: the editor panel scrolls, which would detach the popup.
-	window.addEventListener("scroll", function(){ EmojiPicker.close(); }, true);
+	// Capture-phase scroll: close only when something OUTSIDE the picker scrolls
+	// (e.g. the editor panel, which would detach the popup). Scrolling the
+	// picker's own emoji grid must NOT close it.
+	window.addEventListener("scroll", function(ev){
+		if(!EmojiPicker.isOpen()) return;
+		if(popup && popup.contains(ev.target)) return;
+		EmojiPicker.close();
+	}, true);
 
 })(window);
