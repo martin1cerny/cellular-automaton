@@ -408,3 +408,78 @@ THE PLAY CONTROLS
 	display: none;
 }
 
+/***************
+THE EMOJI PICKER
+***************/
+
+.emoji_picker{
+	display: none;
+	position: fixed;
+	z-index: 1000;
+	width: 320px;
+	background: #fff;
+	border: 1px solid #bbb;
+	border-radius: 8px;
+	box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+	padding: 8px;
+	box-sizing: border-box;
+
+	font-family: 'OpenSansEmoji', Helvetica, Arial, sans-serif;
+	font-weight: 100;
+}
+.emoji_picker.open{
+	display: block;
+}
+.emoji_picker_search{
+	width: 100%;
+	box-sizing: border-box;
+	font-family: 'OpenSansEmoji', Helvetica, Arial, sans-serif;
+	font-weight: 100;
+	font-size: 16px;
+	padding: 7px 10px;
+	border: 1px solid #aaa;
+	border-radius: 5px;
+	outline: none;
+	margin-bottom: 8px;
+}
+.emoji_picker_search:focus{
+	border-color: #2b78b5;
+}
+.emoji_picker_grid{
+	max-height: 300px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+.emoji_picker_cat{
+	font-size: 12px;
+	color: #888;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin: 8px 2px 4px;
+}
+.emoji_picker_cat:first-child{
+	margin-top: 2px;
+}
+.emoji_picker_row{
+	display: flex;
+	flex-wrap: wrap;
+}
+.emoji_picker_item{
+	width: 34px;
+	height: 34px;
+	line-height: 34px;
+	text-align: center;
+	font-size: 22px;
+	cursor: pointer;
+	border-radius: 5px;
+	user-select: none;
+}
+.emoji_picker_item:hover{
+	background: #e4eef7;
+}
+.emoji_picker_empty{
+	color: #999;
+	text-align: center;
+	padding: 20px 0;
+}
+

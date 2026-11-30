@@ -372,8 +372,15 @@ Editor.createStateUI = function(stateConfig){
 		stateConfig.icon = icon.value;
 		publish("/ui/updateStateHeaders");
 	};
-	icon.onclick = function(){
-		icon.select();
+	// Open the emoji picker instead of forcing students to paste from the web.
+	icon.readOnly = true;              // the picker is the editor for this field
+	icon.style.cursor = "pointer";
+	icon.onmousedown = function(ev){
+		ev.preventDefault();           // don't focus/select; let the picker take focus
+		EmojiPicker.open(icon);        // toggles if already open on this input
+	};
+	icon.onfocus = function(){         // keyboard (Tab) access
+		if(!EmojiPicker.isOpen()) EmojiPicker.open(icon);
 	};
 	stateHeader.appendChild(icon);
 
