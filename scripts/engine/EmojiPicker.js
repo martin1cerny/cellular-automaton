@@ -140,11 +140,8 @@ Data: window.EMOJI_PICKER_DATA (scripts/data/emoji-data.js)
 		prepareData();
 		build();
 
-		// Re-opening on the same input toggles it closed.
-		if(popup.classList.contains("open") && currentInput === input){
-			EmojiPicker.close();
-			return;
-		}
+		// Already open on this input? Keep it open (don't steal focus or reset).
+		if(popup.classList.contains("open") && currentInput === input) return;
 
 		currentInput = input;
 		currentOnPick = onPick || null;
@@ -153,7 +150,8 @@ Data: window.EMOJI_PICKER_DATA (scripts/data/emoji-data.js)
 		popup.classList.add("open");
 		position(input);
 		grid.scrollTop = 0;
-		searchInput.focus();
+		// Note: focus is intentionally left on the caller's field so students can
+		// keep typing their own symbol. Click the search box to search by name.
 	};
 
 	EmojiPicker.close = function(){

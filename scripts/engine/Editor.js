@@ -372,16 +372,11 @@ Editor.createStateUI = function(stateConfig){
 		stateConfig.icon = icon.value;
 		publish("/ui/updateStateHeaders");
 	};
-	// Open the emoji picker instead of forcing students to paste from the web.
-	icon.readOnly = true;              // the picker is the editor for this field
-	icon.style.cursor = "pointer";
-	icon.onmousedown = function(ev){
-		ev.preventDefault();           // don't focus/select; let the picker take focus
-		EmojiPicker.open(icon);        // toggles if already open on this input
-	};
-	icon.onfocus = function(){         // keyboard (Tab) access
-		if(!EmojiPicker.isOpen()) EmojiPicker.open(icon);
-	};
+	// The field stays fully editable: students can type or paste their own
+	// symbol, or clear it to leave it empty. Focusing/clicking also opens the
+	// emoji picker as an aid (browse or search by name) without stealing focus.
+	icon.onfocus = function(){ EmojiPicker.open(icon); };
+	icon.onclick = function(){ EmojiPicker.open(icon); };
 	stateHeader.appendChild(icon);
 
 	// Name
@@ -722,8 +717,9 @@ Editor.createProportions = function(){
 	var dom = document.createElement("div");
 	dom.className = "proportions";
 
-	// Slider array!
+	// Slider & value-label arrays!
 	var sliders = [];
+	var values = [];
 
 	// Populate...
 	var proportions = Model.data.world.proportions;
@@ -732,6 +728,7 @@ Editor.createProportions = function(){
 		// Reset
 		dom.innerHTML = "";
 		sliders = [];
+		values = [];
 
 		// Also - remake all proportions so it always fits state order, using old parts
 		var oldProportions = proportions;
@@ -781,6 +778,13 @@ Editor.createProportions = function(){
 			// Slider value
 			slider.value = proportion.parts;
 
+			// Numeric ratio label (in %)
+			var valueDOM = document.createElement("span");
+			valueDOM.className = "proportion_value";
+			valueDOM.textContent = Math.round(proportion.parts) + " %";
+			values.push(valueDOM);
+			lineDOM.appendChild(valueDOM);
+
 			// Slider event
 			(function(proportion,slider,index){
 				slider.onmousedown = function(){
@@ -790,6 +794,7 @@ Editor.createProportions = function(){
 				slider.oninput = function(){
 					proportion.parts = parseFloat(slider.value);
 					_adjustAll();
+					_updateValues();
 					Grid.reinitialize();
 				};
 			})(proportion,slider,i);
@@ -858,9 +863,17 @@ Editor.createProportions = function(){
 
 	};
 
+	// Refresh the numeric ratio labels from the current proportions.
+	var _updateValues = function(){
+		for(var i=0;i<values.length;i++){
+			if(values[i]) values[i].textContent = Math.round(proportions[i].parts) + " %";
+		}
+	};
+
 	// in case the data's bonked in the beginning, and doesn't add to 100
 	_createSnapshot();
 	_adjustAll();
+	_updateValues();
 
 	// When states change...
 	var _listener1 = subscribe("/ui/updateStateHeaders",function(){
@@ -872,6 +885,7 @@ Editor.createProportions = function(){
 		_createSnapshot();
 		selectedIndex = -1;
 		_adjustAll();
+		_updateValues();
 
 	});
 
